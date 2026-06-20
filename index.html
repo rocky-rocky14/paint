@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お絵描き</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="toolbar">
+      <h1 class="title">お絵描き</h1>
+
+      <div class="tool-group">
+        <label class="tool-label" for="color">色</label>
+        <input type="color" id="color" value="#222222" aria-label="ペンの色">
+      </div>
+
+      <div class="tool-group">
+        <label class="tool-label" for="size">太さ</label>
+        <input type="range" id="size" min="1" max="50" value="5" aria-label="ペンの太さ">
+        <span id="size-value" class="size-value">5</span>
+      </div>
+
+      <div class="tool-group colors">
+        <button type="button" class="color-preset" data-color="#222222" style="--swatch: #222222" aria-label="黒"></button>
+        <button type="button" class="color-preset" data-color="#e53935" style="--swatch: #e53935" aria-label="赤"></button>
+        <button type="button" class="color-preset" data-color="#1e88e5" style="--swatch: #1e88e5" aria-label="青"></button>
+        <button type="button" class="color-preset" data-color="#43a047" style="--swatch: #43a047" aria-label="緑"></button>
+        <button type="button" class="color-preset" data-color="#fdd835" style="--swatch: #fdd835" aria-label="黄"></button>
+        <button type="button" class="color-preset" data-color="#8e24aa" style="--swatch: #8e24aa" aria-label="紫"></button>
+      </div>
+
+      <div class="tool-group actions">
+        <button type="button" id="eraser" class="btn" aria-pressed="false">消しゴム</button>
+        <button type="button" id="undo" class="btn">元に戻す</button>
+        <button type="button" id="clear" class="btn btn-danger">クリア</button>
+        <button type="button" id="download" class="btn btn-primary">ダウンロード</button>
+      </div>
+    </header>
+
+    <main class="canvas-wrap">
+      <canvas id="canvas" aria-label="描画キャンバス"></canvas>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
